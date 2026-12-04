@@ -14,10 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-latest
             script: dist:mac
+            files: dist/StickyBoard-*.dmg
           - os: windows-latest
             script: dist:win
+            files: dist/StickyBoard-*.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -33,15 +35,11 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            dist/StickyBoard-*.dmg
-            dist/StickyBoard-*.exe
+          files: ${{ matrix.files }}
           fail_on_unmatched_files: true
       - name: Keep the files on manual runs
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/upload-artifact@v4
         with:
           name: installers-${{ matrix.os }}
-          path: |
-            dist/StickyBoard-*.dmg
-            dist/StickyBoard-*.exe
+          path: ${{ matrix.files }}
