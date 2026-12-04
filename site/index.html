@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky Board · Download</title>
+<meta name="description" content="Sticky Board: your to-do list as sticky notes you can drag, draw on and pin to your desktop. Free for Mac (Apple Silicon and Intel) and Windows.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product page: friendly, quick to the button
+   IDEA a wall of sticky notes; the page is a canary pad with the app pinned to it
+   PICTURE the app window drawn in HTML with notes, ink circle and the floating widget beside it
+   COLOUR canary #ffe45c band, ink #1d1a14, pin red #d62f2f, white below
+   TYPE Figtree 800 + Figtree, Caveat for handwriting inside the drawing
+   LAYOUT title and download row across the top, picture full width beneath; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141417);--ink:light-dark(#1d1a14,#f3f1ea);--mute:light-dark(#5f5a4e,#aaa59a);--line:light-dark(#ece7d6,#2b2a27);--card:light-dark(#ffffff,#1c1c20);--y:#ffe45c;--yd:light-dark(#ffe45c,#2a2610);--red:#d62f2f;--paper:#1d1a14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid #2f6fdf;outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+nav{display:flex;align-items:center;gap:12px;padding:16px max(5vw,16px);background:var(--yd);color:light-dark(var(--paper),var(--ink))}
+nav img{width:34px;height:34px}
+nav b{font-size:18px;font-weight:800;flex:1}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:8px}
+nav a:hover{background:rgb(0 0 0/.07)}
+.hero{background:var(--yd);color:light-dark(var(--paper),var(--ink));padding-bottom:0;overflow:hidden}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;text-wrap:balance;max-width:14ch}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:10px}
+.big{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 24px 0 20px;border-radius:16px;background:var(--paper);color:#fff;text-decoration:none;font-weight:800;font-size:18px;box-shadow:0 10px 24px -10px rgb(0 0 0/.5);transition:transform .15s}
+:root[data-theme=dark] .big,.big{}
+.big:hover{transform:translateY(-2px)}
+.big svg{width:24px;height:24px;flex:none}
+.big small{display:block;font-weight:600;font-size:13px;opacity:.75;line-height:1.1}
+.big span{line-height:1.15}
+.alt{font-size:15px;font-weight:600}
+.alt a{text-underline-offset:3px}
+.meta{font-size:14px;opacity:.75;margin:0 0 34px}
+.stage{position:relative;max-width:1180px;margin:0 auto;padding:0 0 0 0}
+.win{container-type:inline-size;position:relative;width:min(100%,960px);aspect-ratio:16/10;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 30px 60px -20px rgb(0 0 0/.45),0 0 0 1px rgb(0 0 0/.08);overflow:hidden;color:var(--paper)}
+.bar{height:6.2cqw;display:flex;align-items:center;gap:1.4cqw;padding:0 2cqw;border-bottom:1px solid #eee}
+.bar i{width:1.3cqw;height:1.3cqw;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+.bar b{font-size:2.6cqw;font-weight:800;margin-left:1.4cqw;letter-spacing:-.02em}
+.bar em{font-style:normal;margin-left:auto;display:flex;gap:.6cqw}
+.bar em u{display:block;width:2.6cqw;height:2.6cqw;border-radius:.5cqw;text-decoration:none}
+.wall{position:absolute;inset:6.2cqw 0 0 0;background:#fff radial-gradient(#dcdce2 .18cqw,transparent .22cqw) 0 0/2.6cqw 2.6cqw}
+.n{position:absolute;width:17cqw;height:17cqw;padding:2.4cqw 1.4cqw 1cqw;font:700 2.35cqw/1.1 Caveat,cursive;box-shadow:0 .1cqw .1cqw rgb(0 0 0/.15),0 1cqw 1.6cqw -.8cqw rgb(0 0 0/.35);transform:rotate(var(--r,0deg))}
+.n::before{content:"";position:absolute;left:0;right:0;top:0;height:1.8cqw;background:rgb(0 0 0/.06)}
+.n.p::after{content:"";position:absolute;left:50%;top:-.9cqw;width:1.8cqw;height:1.8cqw;margin-left:-.9cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#d62f2f 60%,#8f1515);box-shadow:0 .3cqw .4cqw rgb(0 0 0/.35)}
+.n.d{text-decoration:line-through;color:rgb(29 26 20/.5)}
+.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dockm{position:absolute;left:1.6cqw;bottom:1.6cqw;display:flex;gap:.8cqw;padding:.8cqw;background:#fff;border-radius:1.4cqw;box-shadow:0 1cqw 2.4cqw -1cqw rgb(0 0 0/.35),0 0 0 1px #eee}
+.dockm i{width:3.4cqw;height:3.4cqw;border-radius:.8cqw;background:#f1f1f3;display:block}
+.dockm i.on{background:var(--paper)}
+.dockm i.c{border-radius:50%;width:2.6cqw;height:2.6cqw;margin:.4cqw}
+.widget{position:absolute;right:max(0px,calc(50% - 590px));bottom:6%;width:min(27%,300px);aspect-ratio:3/4;background:var(--y);color:var(--paper);border-radius:3px 3px 12px 3px;box-shadow:0 30px 50px -18px rgb(0 0 0/.5);transform:rotate(3deg);container-type:inline-size;overflow:hidden}
+.widget header{display:flex;justify-content:space-between;align-items:center;padding:4cqw 6cqw 2cqw;background:rgb(0 0 0/.06)}
+.widget header b{font:700 12cqw/1 Caveat,cursive}
+.widget header small{font-size:5cqw;font-weight:600;opacity:.6}
+.widget ul{list-style:none;margin:0;padding:2cqw 5cqw}
+.widget li{display:flex;gap:4cqw;align-items:flex-start;padding:2.6cqw 0;border-bottom:1px dashed rgb(29 26 20/.2);font:700 8.6cqw/1.1 Caveat,cursive}
+.widget li i{flex:none;width:7cqw;height:7cqw;border:.7cqw solid var(--paper);border-radius:50%;margin-top:1cqw}
+.widget li.d{text-decoration:line-through;opacity:.5}.widget li.d i{background:var(--paper)}
+.tagline{position:absolute;right:max(0px,calc(50% - 590px));bottom:calc(6% + min(27vw,300px)*1.333 + 24px);width:min(27%,300px);font:700 clamp(18px,2vw,24px)/1.1 Caveat,cursive;text-align:center;transform:rotate(3deg)}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dl{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:border-color .15s,transform .15s}
+.dl:hover{border-color:var(--ink);transform:translateY(-2px)}
+.dl svg{width:30px;height:30px;margin-bottom:6px}
+.dl b{font-size:19px;font-weight:800;line-height:1.2}
+.dl span{color:var(--mute);font-size:15px}
+.dl .go{margin-top:12px;font-weight:700;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.dl .you{position:absolute;top:14px;right:14px;background:var(--y);color:var(--paper);font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.dl.web{background:var(--yd);border-color:transparent}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px}
+.help div{padding:20px;border-radius:16px;background:light-dark(#faf8f1,#1a1a1d);border:1px solid var(--line)}
+.help h3{margin:0 0 6px;font-size:17px}
+.help p,.help ol{margin:0;color:var(--mute);font-size:15px}
+.help ol{padding-left:20px}
+.help code{font-size:13px;background:var(--line);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;color:var(--ink)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.f{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
+.f svg{width:72px;height:72px}
+.f h3{margin:4px 0 4px;font-size:19px}
+.f p{margin:0;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:760px){.widget{position:relative;right:auto;bottom:auto;display:block;width:min(70%,260px);margin:-60px 16px 0 auto}.tagline{display:none}.stage{padding-bottom:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><img src="icon.png" alt=""><b>Sticky Board</b><a href="#download">Download</a><a href="app/">Open in browser</a></nav>
+
+<section class="band hero">
+  <div class="in">
+    <h1>Your to-do list, on sticky notes</h1>
+    <p class="lead">Stick notes on a board, drag them around, draw on it, and pin the tasks that matter to a little note that floats on your desktop.</p>
+    <div class="cta">
+      <a class="big" id="primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="primaryTxt">Download<small>Free · Mac and Windows</small></span></a>
+      <span class="alt"><a href="#download">Other versions</a> · <a href="app/">Use it in your browser</a></span>
+    </div>
+    <p class="meta">Version 1.0 · macOS 11 or later · Windows 10 or 11</p>
+  </div>
+  <div class="stage">
+    <div class="win" aria-label="Sticky Board app window">
+      <div class="bar"><i></i><i></i><i></i><b>My board</b><em><u style="background:#ffe45c"></u><u style="background:#ff8fbf"></u><u style="background:#7cc8ff"></u><u style="background:#8fe3a8"></u><u style="background:#ffb057"></u><u style="background:#c3a8ff"></u></em></div>
+      <div class="wall" id="wall"></div>
+    </div>
+    <div class="widget" aria-label="Floating widget">
+      <header><b>Pinned</b><small>12 to do</small></header>
+      <ul><li><i></i>Send invoice to Harbor &amp; Co</li><li><i></i>Call the bank</li><li class="d"><i></i>Plan Q1 content</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="download">
+  <div class="in">
+    <h2>Download Sticky Board</h2>
+    <p class="sub">Pick the version for your computer. Your version is marked.</p>
+    <div class="grid" id="dls"></div>
+    <div class="help">
+      <div><h3>Which Mac do I have?</h3><p>Click the Apple menu, then About This Mac. If it says <b>Chip: Apple M1, M2, M3 or M4</b>, choose Apple Silicon. If it says <b>Processor: Intel</b>, choose Intel.</p></div>
+      <div><h3>Opening it on a Mac</h3><ol><li>Open the .dmg and drag Sticky Board into Applications.</li><li>The first time, right-click the app and choose Open, then Open again.</li><li>If macOS still blocks it, go to System Settings, then Privacy &amp; Security, and click Open Anyway.</li></ol></div>
+      <div><h3>Opening it on Windows</h3><ol><li>Run the downloaded .exe. It installs in a few seconds.</li><li>If a blue “Windows protected your PC” box appears, click More info, then Run anyway.</li><li>Find it in the Start menu as Sticky Board.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:light-dark(#faf8f1,#18181b)">
+  <div class="in">
+    <h2>What it does</h2>
+    <p class="sub">Everything stays on your computer. No account needed.</p>
+    <div class="feats">
+      <div class="f"><svg viewBox="0 0 72 72"><rect x="8" y="10" width="40" height="40" fill="#ffe45c" transform="rotate(-6 28 30)"/><rect x="26" y="22" width="40" height="40" fill="#ff8fbf" transform="rotate(5 46 42)"/><path d="M33 38h22M33 46h14" stroke="#1d1a14" stroke-width="3" stroke-linecap="round" transform="rotate(5 46 42)"/></svg><div><h3>Drag notes anywhere</h3><p>Six colours for To do, Urgent, Ideas, Personal, Waiting on and Later. Tidy up lines them up by colour.</p></div></div>
+      <div class="f"><svg viewBox="0 0 72 72"><rect x="10" y="14" width="44" height="44" fill="#7cc8ff" transform="rotate(-3 32 36)"/><ellipse cx="34" cy="36" rx="30" ry="27" fill="none" stroke="#d62f2f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="170 20"/><path d="M50 60l14-12" stroke="#1d1a14" stroke-width="4" stroke-linecap="round"/></svg><div><h3>Draw on the board</h3><p>Pen, highlighter and eraser in four colours. Circle what matters, draw arrows, scribble ideas.</p></div></div>
+      <div class="f"><svg viewBox="0 0 72 72"><rect x="6" y="18" width="46" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="34" y="8" width="32" height="40" fill="#ffe45c" transform="rotate(4 50 28)"/><circle cx="50" cy="9" r="4.5" fill="#d62f2f"/><path d="M40 22h18M40 30h12" stroke="#1d1a14" stroke-width="3" stroke-linecap="round" transform="rotate(4 50 28)"/></svg><div><h3>Pin it to your desktop</h3><p>Switch to Widget and the app shrinks to one sticky note that stays on top, showing only your pinned tasks.</p></div></div>
+      <div class="f"><svg viewBox="0 0 72 72"><rect x="6" y="14" width="60" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><rect x="38" y="16" width="6" height="6" fill="#ffe45c" stroke="#1d1a14"/><rect x="34" y="28" width="30" height="32" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M40 37h18M40 45h18M40 53h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><div><h3>Tasks in your menu bar</h3><p>Turn on Menu bar to see how many tasks are left next to the clock, and tick them off from there.</p></div></div>
+      <div class="f"><svg viewBox="0 0 72 72"><rect x="10" y="12" width="52" height="50" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="18" y="22" width="8" height="8" rx="2" fill="#1d1a14"/><path d="M32 26h22M32 40h22M32 54h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="18" y="36" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="18" y="50" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><div><h3>Or as a plain list</h3><p>List view shows the same notes as a checklist grouped by colour, with a quick-add bar.</p></div></div>
+      <div class="f"><svg viewBox="0 0 72 72"><path d="M22 44l-8 8M50 22l8-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="18" y="18" width="36" height="36" fill="#8fe3a8" transform="rotate(-4 36 36)"/><path d="M28 36l6 6 12-13" fill="none" stroke="#1d1a14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Done is satisfying</h3><p>Mark notes done, clear them all at once, and undo if you change your mind.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <span>Sticky Board by Daniel Dane</span>
+  <span><a href="https://github.com/danieldanebuilds/stickynote2/releases">All releases</a> · <a href="https://github.com/danieldanebuilds/stickynote2">Source on GitHub</a></span>
+</footer>
+
+<script>
+{
+const REL='https://github.com/danieldanebuilds/stickynote2/releases/latest/download/';
+const APPLE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.3-.6 3-1.3z"/></svg>';
+const WIN='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.4-1v7H3zM11.4 4.3L21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.3z"/></svg>';
+const WEB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>';
+const OPTS=[
+  {id:'mac-arm',os:APPLE,name:'Mac with Apple Silicon',info:'M1, M2, M3, M4 and newer · .dmg',href:REL+'StickyBoard-mac-arm64.dmg',short:'Download for Mac',sub:'Apple Silicon · M1–M4'},
+  {id:'mac-intel',os:APPLE,name:'Mac with Intel',info:'Older Macs with an Intel processor · .dmg',href:REL+'StickyBoard-mac-x64.dmg',short:'Download for Mac',sub:'Intel'},
+  {id:'win-x64',os:WIN,name:'Windows',info:'Windows 10 and 11, most PCs · .exe',href:REL+'StickyBoard-win-x64.exe',short:'Download for Windows',sub:'Windows 10 and 11'},
+  {id:'win-arm',os:WIN,name:'Windows on ARM',info:'Surface Pro X, Snapdragon laptops · .exe',href:REL+'StickyBoard-win-arm64.exe',short:'Download for Windows',sub:'ARM'},
+  {id:'web',os:WEB,name:'Use it in your browser',info:'No install. Notes stay in this browser.',href:'app/',short:'Open in browser',sub:'No install',web:true}];
+function render(mine){
+  document.getElementById('dls').innerHTML=OPTS.map(o=>`<a class="dl${o.web?' web':''}" href="${o.href}" data-id="${o.id}">${o.id===mine?'<span class="you">Your computer</span>':''}${o.os}<b>${o.name}</b><span>${o.info}</span><span class="go">${o.web?'Open':'Download'} →</span></a>`).join('');
+  const p=OPTS.find(o=>o.id===mine);
+  if(p){const a=document.getElementById('primary');a.href=p.href;document.getElementById('primaryTxt').innerHTML=`${p.short}<small>${p.sub} · Free</small>`}
+}
+function guessGPU(){try{const c=document.createElement('canvas').getContext('webgl');const e=c&&c.getExtension('WEBGL_debug_renderer_info');return e?String(c.getParameter(e.UNMASKED_RENDERER_WEBGL)):''}catch(e){return ''}}
+async function detect(){
+  const ua=navigator.userAgent,plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
+  const isMac=/Mac/i.test(plat)&&!/iPhone|iPad/.test(ua)&&navigator.maxTouchPoints<2;
+  const isWin=/Win/i.test(plat);
+  let arch='';
+  try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)arch=(await navigator.userAgentData.getHighEntropyValues(['architecture'])).architecture||''}catch(e){}
+  if(isMac){
+    if(arch==='x86'&&!/Apple M/.test(guessGPU()))return 'mac-intel';
+    if(/Intel/i.test(guessGPU()))return 'mac-intel';
+    return 'mac-arm';
+  }
+  if(isWin)return arch==='arm'||/ARM64/i.test(ua)?'win-arm':'win-x64';
+  return 'web';
+}
+render(null);
+detect().then(render,()=>{});
+
+/* the drawn board in the hero */
+const NOTES=[['Send invoice to Harbor & Co','#ff8fbf',4,6,-2,1],['Call the bank about the card','#ff8fbf',23,9,2,1],['Plan Q1 content calendar','#ffe45c',43,5,-1,0,1],['Reply to Maya re: logo','#ffe45c',62,10,3],['Book dentist','#8fe3a8',80,6,-3],['Board app: reminders?','#7cc8ff',8,45,2],['Waiting on contract','#ffb057',30,47,-2],['Learn Blender','#c3a8ff',52,44,1],['Renew passport','#ffe45c',74,48,-2,0,0,1]];
+document.getElementById('wall').innerHTML=NOTES.map(n=>`<div class="n${n[5]?' p':''}${n[7]?' d':''}" style="left:${n[2]}%;top:${n[3]}%;background:${n[1]};--r:${n[4]}deg">${n[0].replace(/&/g,'&amp;')}</div>`).join('')+
+ `<svg class="ink" viewBox="0 0 100 62.5" preserveAspectRatio="none"><path d="M3 11 C 3 0, 25 0, 24 13 C 24 28, 4 30, 3 16" fill="none" stroke="#e5484d" stroke-width=".55" stroke-linecap="round"/><path d="M27 41 Q 31 38 33 43" fill="none" stroke="#2f6fdf" stroke-width=".5" stroke-linecap="round"/><path d="M48 33 L 64 33" stroke="#ffd400" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/></svg>`+
+ `<div class="dockm"><i></i><i class="on"></i><i></i><i></i><i class="c" style="background:#1d1a14"></i><i class="c" style="background:#e5484d"></i><i class="c" style="background:#2f6fdf"></i></div>`;
+}
+</script>
+</body>
+</html>

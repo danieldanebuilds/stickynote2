@@ -1,0 +1,67 @@
+{
+  "name": "sticky-board",
+  "productName": "Sticky Board",
+  "version": "1.0.0",
+  "description": "A to-do board of sticky notes you can drag, draw on and pin to your desktop.",
+  "main": "main.js",
+  "author": "Daniel Dane",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac --arm64 --x64 --publish never",
+    "dist:win": "electron-builder --win --x64 --publish never && electron-builder --win --arm64 --publish never"
+  },
+  "build": {
+    "appId": "com.danieldane.stickyboard",
+    "productName": "Sticky Board",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "build/icon.png",
+      "build/trayTemplate.png",
+      "build/trayTemplate@2x.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "artifactName": "StickyBoard-mac-${arch}.${ext}",
+      "title": "Sticky Board"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "StickyBoard-win-${arch}.${ext}",
+      "shortcutName": "Sticky Board"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
