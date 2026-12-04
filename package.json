@@ -1,7 +1,7 @@
 {
   "name": "sticky-board",
   "productName": "Sticky Board",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A to-do board of sticky notes you can drag, draw on and pin to your desktop.",
   "main": "main.js",
   "author": "Daniel Dane",

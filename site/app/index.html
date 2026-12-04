@@ -42,6 +42,9 @@ h1{font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:80
 .pad::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#1d1a14;opacity:.55;font-size:18px}
 .ghost{height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 14px;font-weight:600;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
 .ghost:hover{border-color:var(--mute)}
+.ghost[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.ghost.warn{background:#e5484d;color:#fff;border-color:#e5484d}
+.ghost svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ghost.dark{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
 .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:10px max(2.5vw,16px);border-bottom:1px solid var(--line);background:var(--panel)}
 .chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;white-space:nowrap;flex:none}
@@ -137,7 +140,7 @@ main{flex:1;position:relative;overflow:hidden}
 .note-sample{font-size:13px;color:var(--mute);white-space:nowrap}
 [hidden]{display:none!important}
 @media(max-width:1180px){.pads span{display:none}.search{width:150px}}
-@media(max-width:860px){header{gap:8px 10px;padding-block:10px}h1{font-size:26px}.grow{display:none}.seg{margin-left:auto}.pads{order:5}.search{order:6;flex:1 1 140px;width:auto}.hdr-act{order:7}.pad{width:30px;height:30px}.ghost,.search{height:40px}.note-sample{display:none}}
+@media(max-width:860px){header{gap:8px 10px;padding-block:10px}h1{font-size:26px}.grow{display:none}.seg{margin-left:auto}.pads{order:5}.search{order:6;flex:1 1 140px;width:auto}.hdr-act{order:7}.pads{display:none}.ghost,.search{height:40px}.note-sample{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -152,10 +155,13 @@ main{flex:1;position:relative;overflow:hidden}
     <button id="vList" aria-pressed="false">List</button>
     <button id="vWidget" aria-pressed="false">Widget</button>
   </div>
-  <div class="pads" id="pads"><span>New note</span></div>
+  <button class="ghost hdr-act" id="addBtn" title="Add a sticky note (N)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add note</button>
+  <button class="ghost hdr-act" id="drawBtn" aria-pressed="false" title="Draw on the board (D)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Draw</button>
+  <div class="pads" id="pads"><span>Colour</span></div>
   <input class="search" id="q" type="search" placeholder="Search notes" aria-label="Search notes">
   <button class="ghost hdr-act" id="tidy" title="Line notes up by colour">Tidy up</button>
   <button class="ghost hdr-act" id="clear">Clear done</button>
+  <button class="ghost hdr-act" id="wipe" title="Delete every note and drawing">Delete all</button>
   <button class="ghost hdr-act" id="trayBtn" hidden>Menu bar</button>
   <button class="ghost dark hdr-act" id="installBtn" hidden>Install Mac app</button>
 </header>
@@ -337,7 +343,7 @@ const strokeAttrs=s=>`stroke="${strokeColor(s)}" stroke-width="${s.h?18:s.w}" st
 function renderInk(){inkEl.innerHTML=state.ink.map(s=>`<path d="${pathD(s.p)}" ${strokeAttrs(s)}/>`).join('')}
 function renderBoard(){
   const vis=state.notes.filter(visible);
-  notesEl.innerHTML=vis.map(noteHTML).join('')+(vis.length?'':`<div class="empty" style="position:absolute;left:0;right:0;top:120px"><strong>Nothing here yet</strong>Pick a colour up top to stick a note, or grab the pen and draw.</div>`);
+  notesEl.innerHTML=vis.map(noteHTML).join('')+(vis.length?'':`<div class="empty" style="position:absolute;left:0;right:0;top:120px"><strong>Empty board</strong>Press Add note to stick a note, or Draw to sketch on the board.</div>`);
   renderInk();
 }
 function renderList(){
@@ -382,6 +388,7 @@ function renderChrome(){
   wrapB.hidden=ui.view!=='board';wrapL.hidden=ui.view!=='list';wrapW.hidden=ui.view!=='widget';
   $('dock').hidden=ui.view!=='board';$('filters').hidden=ui.view==='widget';
   $('tidy').hidden=ui.view!=='board';$('clear').hidden=ui.view==='widget';
+  $('wipe').hidden=ui.view==='widget';$('addBtn').hidden=ui.view==='widget';$('drawBtn').hidden=ui.view==='widget';
   $('sampleTag').hidden=!state.sample;
   document.documentElement.classList.toggle('solo',ui.view==='widget'&&!!desk);
   renderDock();
@@ -390,6 +397,7 @@ function renderDock(){
   for(const b of document.querySelectorAll('#dock [data-tool]'))b.setAttribute('aria-pressed',b.dataset.tool===ui.tool);
   for(const b of document.querySelectorAll('#dock [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===ui.inkC);
   for(const b of document.querySelectorAll('#dock [data-w]'))b.setAttribute('aria-pressed',+b.dataset.w===ui.w);
+  $('drawBtn').setAttribute('aria-pressed',ui.view==='board'&&ui.tool!=='move');
   inkEl.classList.toggle('live',ui.tool!=='move');inkEl.classList.toggle('erase',ui.tool==='erase');
 }
 function render(){
@@ -435,15 +443,30 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!
 $('q').addEventListener('input',e=>{ui.q=e.target.value;render()});
 
 /* ---------- delete + undo ---------- */
-let undoBuf=null,tt;
+let undoFn=null,tt;
+function toast(msg,fn){
+  undoFn=fn;$('toastMsg').textContent=msg;$('toast').classList.add('on');
+  clearTimeout(tt);tt=setTimeout(()=>{$('toast').classList.remove('on');undoFn=null},7000);
+}
 function remove(ids,msg){
-  undoBuf=state.notes.filter(n=>ids.includes(n.id));
+  const buf=state.notes.filter(n=>ids.includes(n.id));
   state.notes=state.notes.filter(n=>!ids.includes(n.id));
   commit();
-  $('toastMsg').textContent=msg;$('toast').classList.add('on');
-  clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000);
+  toast(msg,()=>{state.notes.push(...buf);commit()});
 }
-$('undo').onclick=()=>{if(undoBuf){state.notes.push(...undoBuf);undoBuf=null;commit()}$('toast').classList.remove('on')};
+$('undo').onclick=()=>{const f=undoFn;undoFn=null;if(f)f();$('toast').classList.remove('on')};
+let wipeArm=null;
+$('wipe').onclick=()=>{
+  const b=$('wipe');
+  if(!state.notes.length&&!state.ink.length)return;
+  if(!wipeArm){b.classList.add('warn');b.textContent='Delete everything?';wipeArm=setTimeout(()=>{wipeArm=null;b.classList.remove('warn');b.textContent='Delete all'},3500);return}
+  clearTimeout(wipeArm);wipeArm=null;b.classList.remove('warn');b.textContent='Delete all';
+  const notes=state.notes,ink=state.ink,n=notes.length;
+  state.notes=[];state.ink=[];touched();renderInk();commit();queueSave('i');
+  toast(`Deleted ${n} ${n===1?'note':'notes'} and all drawings`,()=>{state.notes=notes;state.ink=ink;renderInk();commit();queueSave('i')});
+};
+$('addBtn').onclick=()=>{if(ui.view!=='board')setView('board');ui.tool='move';addNote('y')};
+$('drawBtn').onclick=()=>{if(ui.view!=='board'){setView('board');ui.tool='pen'}else ui.tool=ui.tool==='move'?'pen':'move';saveLocal();renderDock()};
 $('clear').onclick=()=>{const d=state.notes.filter(n=>n.done).map(n=>n.id);if(d.length)remove(d,`Cleared ${d.length} done ${d.length>1?'notes':'note'}`)};
 $('tidy').onclick=()=>{
   const cols=Math.max(3,Math.floor((Math.min(wrapB.clientWidth,1500)-40)/210));
@@ -536,7 +559,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ui.tool='move';renderDock();return}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&ui.view==='board'){e.preventDefault();undoInk();return}
   if(e.metaKey||e.ctrlKey||e.altKey||ui.view!=='board')return;
-  const t={v:'move',p:'pen',h:'hl',e:'erase'}[e.key.toLowerCase()];
+  const k=e.key.toLowerCase();
+  if(k==='n'){e.preventDefault();ui.tool='move';addNote('y');return}
+  if(k==='d'){ui.tool=ui.tool==='move'?'pen':'move';saveLocal();renderDock();return}
+  const t={v:'move',p:'pen',h:'hl',e:'erase'}[k];
   if(t){ui.tool=t;saveLocal();renderDock()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.activeElement?.tagName==='TEXTAREA')document.activeElement.blur()});
